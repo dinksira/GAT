@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a56">
+<title>AAU GAT Portal — Addis Ababa University Graduate Admission Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  /* Pure white exam canvas */
+  --bg:#ffffff;
+  --surface:#f8fafc;
+  --surface-2:#f1f5f9;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --soft:#64748b;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+
+  /* AAU Institutional Palette */
+  --navy:#0f2a56;
+  --navy-deep:#081936;
+  --navy-mid:#15366c;
+  --navy-hover:#173d7a;
+  --blue:#1d4ed8;
+  --blue-soft:#eff6ff;
+  --blue-line:#bfdbfe;
+  --gold:#d99b16;
+  --gold-bright:#f5b82e;
+  --gold-soft:#fffbeb;
+  --gold-line:#fde68a;
+
+  /* Feedback states */
+  --good:#0f7a4c;
+  --good-bg:#ecfdf5;
+  --good-line:#6ee7b7;
+  --bad:#b91c3a;
+  --bad-bg:#fef2f2;
+  --bad-line:#fca5a5;
+
+  /* Layout metrics */
+  --nav-w:304px;
+  --topbar-h:64px;
+  --bottombar-h:72px;
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:16px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow-md:0 6px 20px -6px rgba(15,42,86,.10),0 2px 6px rgba(15,23,42,.04);
+  --shadow-drawer:18px 0 48px rgba(4,12,28,.38);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  background:#ffffff;
+}
+html.lock,html.lock body{overflow:hidden}
+body{
+  font:16px/1.58 'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:#ffffff;
+  color:var(--ink);
+  display:flex;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:clip;
+}
+h1,h2,h3,h4,summary,.ui-font{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed}
+button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:3px solid var(--gold-bright);
+  outline-offset:2px;
+}
+button,summary{-webkit-tap-highlight-color:transparent}
+svg{flex:none}
+
+/* =========================================================
+   LEFT SIDEBAR — Clean, Simplistic & Easy Navigation
+   ========================================================= */
+nav#side{
+  width:268px;
+  flex:none;
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  background:#153e75;
+  color:#ffffff;
+  border-right:1px solid rgba(255,255,255,.12);
+  z-index:60;
+  transition:margin-left .24s ease,visibility 0s linear 0s;
+}
+body.closed nav#side{
+  margin-left:-268px;
+  visibility:hidden;
+  transition:margin-left .24s ease,visibility 0s linear .24s;
+}
+
+/* Minimal header */
+.side-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:16px 16px 12px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  flex:none;
+}
+.brand-title{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-weight:800;
+  font-size:1rem;
+  line-height:1.2;
+  color:#ffffff;
+}
+.brand-sub{
+  font-size:.76rem;
+  color:#cfe0f7;
+  margin-top:1px;
+}
+.nav-close{
+  display:none;
+  width:36px;
+  height:36px;
+  flex:none;
+  place-items:center;
+  padding:0;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:8px;
+  background:rgba(255,255,255,.1);
+  color:#ffffff;
+}
+.nav-close:hover{background:rgba(255,255,255,.2)}
+
+/* Scroll area */
+.side-scroll{
+  flex:1;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:14px 12px 18px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.32) transparent;
+}
+.side-scroll::-webkit-scrollbar{width:5px}
+.side-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:999px}
+
+/* Simple flat progress line */
+.side-progress{
+  padding:0 6px 14px;
+  margin-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+.sp-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:7px;
+}
+.sp-label{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.76rem;
+  font-weight:700;
+  color:#dbeafe;
+}
+.sp-val{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.76rem;
+  font-weight:700;
+  color:#ffffff;
+  font-variant-numeric:tabular-nums;
+}
+.sp-bar{
+  width:100%;
+  height:5px;
+  border-radius:999px;
+  background:rgba(255,255,255,.22);
+  overflow:hidden;
+}
+.sp-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:#ffffff;
+  transition:width .3s ease;
+}
+.sp-meta{
+  margin-top:6px;
+  font-size:.74rem;
+  color:#cfe0f7;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Flat section accordions */
+.side-group{
+  margin-bottom:4px;
+}
+.side-group summary{
+  list-style:none;
+  cursor:pointer;
+  user-select:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 8px;
+  border-radius:8px;
+  font-size:.86rem;
+  font-weight:700;
+  color:#ffffff;
+  transition:background .14s;
+}
+.side-group summary::-webkit-details-marker{display:none}
+.side-group summary:hover{background:rgba(255,255,255,.1)}
+.sum-title{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sum-right{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:none;
+}
+.sec-count{
+  font-size:.73rem;
+  font-weight:600;
+  color:#cfe0f7;
+  font-variant-numeric:tabular-nums;
+}
+.sec-count.done{color:#86efac;font-weight:700}
+.chev{
+  color:#cfe0f7;
+  transition:transform .18s ease;
+}
+.side-group[open] .chev{transform:rotate(180deg);color:#ffffff}
+
+.group-body{
+  padding:2px 0 8px 6px;
+}
+
+/* Clean topic & guide links */
+.topic-block{
+  margin-top:2px;
+}
+.topic-row,.guide-link{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  text-align:left;
+  background:transparent;
+  border:0;
+  border-radius:8px;
+  padding:7px 9px;
+  color:#e2ecfa;
+  font-size:.83rem;
+  line-height:1.3;
+  transition:background .13s,color .13s;
+}
+.topic-row:hover,.guide-link:hover{
+  background:rgba(255,255,255,.12);
+  color:#ffffff;
+}
+.topic-row.active,.guide-link.on{
+  background:rgba(255,255,255,.18);
+  color:#ffffff;
+  font-weight:700;
+}
+.topic-row span:first-child{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.topic-cnt{
+  flex:none;
+  font-size:.72rem;
+  color:#c5d9f5;
+  font-variant-numeric:tabular-nums;
+}
+.topic-row.active .topic-cnt{color:#ffffff}
+
+/* Question numbers circled in white, shown under the active topic */
+.q-grid{
+  display:none;
+  grid-template-columns:repeat(auto-fill, 34px);
+  gap:7px;
+  padding:8px 4px 10px 9px;
+}
+.topic-block.active .q-grid{
+  display:grid;
+}
+.q-tile{
+  width:34px;
+  height:34px;
+  padding:0;
+  border-radius:50%;
+  border:1.5px solid #ffffff;
+  background:transparent;
+  color:#ffffff;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.76rem;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  display:grid;
+  place-items:center;
+  position:relative;
+  transition:background .13s,color .13s,transform .12s;
+}
+.q-tile:hover{
+  background:rgba(255,255,255,.22);
+  transform:scale(1.06);
+}
+.q-tile.right{
+  background:#16a34a;
+  border-color:#ffffff;
+  color:#ffffff;
+}
+.q-tile.wrong{
+  background:#dc2626;
+  border-color:#ffffff;
+  color:#ffffff;
+}
+.q-tile.flagged::after{
+  content:"";
+  position:absolute;
+  top:-1px;
+  right:-1px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#fbbf24;
+  border:1.5px solid #153e75;
+}
+.q-tile.current{
+  background:#ffffff;
+  border-color:#ffffff;
+  color:#153e75;
+  font-weight:800;
+}
+.q-tile.current.right{background:#22c55e;border-color:#ffffff;color:#ffffff}
+.q-tile.current.wrong{background:#ef4444;border-color:#ffffff;color:#ffffff}
+
+/* Quiet minimal footer */
+.side-foot{
+  flex:none;
+  padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(255,255,255,.14);
+  background:rgba(0,0,0,.1);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.sf-btn{
+  min-height:36px;
+  border-radius:8px;
+  border:1.5px solid rgba(255,255,255,.75);
+  background:transparent;
+  color:#ffffff;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.81rem;
+  font-weight:700;
+  padding:0 12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:background .13s,color .13s;
+}
+.sf-btn:hover{background:#ffffff;color:#153e75}
+.sf-btn.quiet{
+  border-color:transparent;
+  background:transparent;
+  color:#cfe0f7;
+  padding:0 8px;
+  font-weight:600;
+}
+.sf-btn.quiet:hover{color:#ffffff;background:rgba(255,255,255,.12)}
+
+/* =========================================================
+   MAIN WHITE EXAM PORTAL AREA
+   ========================================================= */
+.backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:55;
+  background:rgba(7,17,38,.54);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  -webkit-tap-highlight-color:transparent;
+}
+main{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh;
+  background:#ffffff;
+}
+
+/* Top sticky portal header — crisp white */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:var(--topbar-h);
+  padding:10px clamp(14px,3.2vw,32px);
+  max-width:1120px;
+  width:100%;
+  margin:0 auto;
+}
+.tb-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+#toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex:none;
+  min-height:42px;
+  padding:0 13px;
+  background:#ffffff;
+  color:var(--navy);
+  border:1px solid var(--line-strong);
+  border-radius:10px;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.86rem;
+  font-weight:700;
+  line-height:1;
+  white-space:nowrap;
+  box-shadow:var(--shadow-sm);
+  transition:background .15s,border-color .15s,transform .12s;
+}
+#toggle:hover{background:var(--surface);border-color:var(--navy)}
+#toggle:active{transform:translateY(1px)}
+.tb-title-wrap{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+.tb-portal{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.74rem;
+  font-weight:800;
+  color:var(--navy);
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.tb-section{
+  font-size:.82rem;
+  color:var(--soft);
+  line-height:1.25;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.tb-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:none;
+}
+.timer-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:40px;
+  padding:0 12px;
+  border-radius:10px;
+  border:1px solid var(--line-strong);
+  background:#ffffff;
+  color:var(--navy);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.86rem;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.timer-btn:hover{background:var(--surface);border-color:var(--navy)}
+.timer-btn.paused{background:var(--gold-soft);border-color:var(--gold);color:#92400e}
+.timer-btn.urgent{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.68}}
+.score-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:40px;
+  padding:0 12px;
+  border-radius:10px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--ink-2);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.82rem;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.score-pill b{color:var(--navy)}
+.progress-track{
+  width:100%;
+  height:3px;
+  background:var(--surface-2);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, var(--navy) 0%, var(--blue) 70%, var(--gold) 100%);
+  transition:width .3s cubic-bezier(.22,1,.36,1);
+}
+
+/* Central white stage */
+.stage{
+  flex:1;
+  width:100%;
+  max-width:960px;
+  margin:0 auto;
+  padding:clamp(18px,3.2vw,34px) clamp(14px,3.2vw,32px) clamp(24px,4vw,40px);
+  background:#ffffff;
+}
+.stage.wide{max-width:1100px}
+
+/* Subtle enter animation per single question screen */
+.view-enter{animation:viewIn .22s cubic-bezier(.22,1,.36,1)}
+@keyframes viewIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Question meta strip */
+.q-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 14px;
+  margin-bottom:16px;
+}
+.q-badges{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  min-width:0;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 11px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.78rem;
+  font-weight:700;
+  line-height:1.2;
+}
+.badge-num{
+  background:var(--navy);
+  color:#ffffff;
+  font-variant-numeric:tabular-nums;
+}
+.badge-sec{
+  background:var(--blue-soft);
+  color:var(--blue);
+  border:1px solid var(--blue-line);
+}
+.badge-topic{
+  background:var(--surface);
+  color:var(--ink-2);
+  border:1px solid var(--line);
+}
+.q-tools{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.tool-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:38px;
+  padding:0 12px;
+  border-radius:9px;
+  border:1px solid var(--line-strong);
+  background:#ffffff;
+  color:var(--ink-2);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.8rem;
+  font-weight:700;
+  white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.tool-btn:hover{background:var(--surface);border-color:var(--navy);color:var(--navy)}
+.tool-btn.active{
+  background:var(--gold-soft);
+  border-color:var(--gold);
+  color:#92400e;
+}
+.tool-btn.tip-open{
+  background:var(--blue-soft);
+  border-color:var(--blue-line);
+  color:var(--blue);
+}
+
+/* Optional collapsible Topic Tip bar */
+.tip-panel{
+  display:none;
+  background:var(--blue-soft);
+  border:1px solid var(--blue-line);
+  border-left:4px solid var(--navy);
+  border-radius:var(--radius-md);
+  padding:13px 16px;
+  margin-bottom:16px;
+  color:var(--ink-2);
+  font-size:.94rem;
+}
+.tip-panel.open{display:block;animation:viewIn .18s ease}
+.tip-panel strong{
+  display:block;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.tip-panel ul{padding-left:1.2em;margin:0}
+.tip-panel li + li{margin-top:4px}
+
+/* Reading comprehension split layout */
+.split-wrap{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+@media (min-width:1080px){
+  .split-wrap.has-passage{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+    align-items:start;
+  }
+}
+.passage-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:4px solid var(--navy);
+  border-radius:var(--radius-lg);
+  padding:clamp(16px,2.4vw,24px);
+}
+@media (min-width:1080px){
+  .split-wrap.has-passage .passage-card{
+    position:sticky;
+    top:calc(var(--topbar-h) + 18px);
+    max-height:calc(100dvh - var(--topbar-h) - var(--bottombar-h) - 36px);
+    overflow-y:auto;
+    scrollbar-width:thin;
+  }
+}
+.passage-label{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.74rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--navy);
+  margin-bottom:10px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.passage-text{
+  font-size:.98rem;
+  line-height:1.68;
+  color:var(--ink);
+  overflow-wrap:break-word;
+  white-space:pre-line;
+}
+.passage-text + .passage-text{
+  margin-top:12px;
+}
+.passage-card.is-data .passage-text{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.88rem;
+  line-height:1.65;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 14px;
+}
+
+.missing-data-box{
+  background:var(--bad-bg);
+  border:1px solid var(--bad-line);
+  border-radius:var(--radius-lg);
+  padding:24px;
+  color:#7f1d2e;
+}
+
+/* Main single-question card — pure white elevated exam card */
+.q-card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:clamp(20px,3.2vw,32px);
+  box-shadow:var(--shadow-md);
+}
+.q-stem{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:clamp(1.16rem,2.3vw,1.42rem);
+  font-weight:700;
+  line-height:1.42;
+  color:var(--ink);
+  letter-spacing:-.01em;
+  margin-bottom:22px;
+  overflow-wrap:break-word;
+}
+.q-stem:focus{outline:none}
+.q-prompt-hint{
+  font-size:.82rem;
+  color:var(--soft);
+  margin-bottom:12px;
+  font-weight:600;
+}
+
+/* Options list */
+.options{
+  display:grid;
+  gap:11px;
+}
+.opt{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:58px;
+  padding:12px 16px;
+  border-radius:var(--radius-md);
+  border:1.5px solid var(--line-strong);
+  background:#ffffff;
+  color:var(--ink);
+  text-align:left;
+  line-height:1.42;
+  transition:border-color .15s,background .15s,box-shadow .15s,transform .12s;
+}
+.opt:not(:disabled):hover{
+  border-color:var(--navy);
+  background:#f8fbff;
+  box-shadow:0 3px 10px rgba(15,42,86,.07);
+}
+.opt:not(:disabled):active{transform:scale(.995)}
+.opt:disabled{cursor:default;opacity:1}
+.opt-key{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border:2px solid var(--line-strong);
+  background:#ffffff;
+  color:var(--navy);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.88rem;
+  font-weight:800;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.opt:not(:disabled):hover .opt-key{
+  border-color:var(--navy);
+  background:var(--navy);
+  color:#ffffff;
+}
+.opt-text{
+  flex:1;
+  min-width:0;
+  font-size:1.02rem;
+  overflow-wrap:break-word;
+}
+.opt-status{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.76rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.opt.right{
+  border-color:var(--good);
+  background:var(--good-bg);
+}
+.opt.right .opt-key{
+  background:var(--good);
+  border-color:var(--good);
+  color:#ffffff;
+}
+.opt.right .opt-text{color:#064e3b;font-weight:700}
+.opt.right .opt-status{color:var(--good)}
+
+.opt.wrong{
+  border-color:var(--bad);
+  background:var(--bad-bg);
+}
+.opt.wrong .opt-key{
+  background:var(--bad);
+  border-color:var(--bad);
+  color:#ffffff;
+}
+.opt.wrong .opt-text{color:#7f1d2e;font-weight:700}
+.opt.wrong .opt-status{color:var(--bad)}
+
+.opt.dimmed{
+  background:#fafafa;
+  border-color:var(--line);
+  color:var(--soft);
+}
+.opt.dimmed .opt-key{border-color:var(--line);color:var(--soft)}
+
+/* Explanation box after answering */
+.why-box{
+  margin-top:20px;
+  padding:15px 18px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--line);
+  border-left:4px solid var(--good);
+  background:var(--surface);
+  animation:viewIn .2s ease;
+}
+.why-box.was-wrong{border-left-color:var(--bad)}
+.why-head{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.82rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-bottom:5px;
+  color:var(--good);
+}
+.why-box.was-wrong .why-head{color:var(--bad)}
+.why-box p{
+  color:var(--ink-2);
+  font-size:.98rem;
+  line-height:1.58;
+  overflow-wrap:break-word;
+}
+
+/* Subtle keyboard hint row */
+.kbd-hint{
+  margin-top:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:.78rem;
+  color:var(--soft);
+}
+.kbd-group{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+kbd{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.72rem;
+  font-weight:700;
+  padding:2px 6px;
+  border-radius:5px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink-2);
+}
+
+/* Guide & Study Plan white card */
+.doc-card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:clamp(22px,3.6vw,38px);
+  box-shadow:var(--shadow-md);
+}
+.doc-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 11px;
+  border-radius:999px;
+  background:var(--blue-soft);
+  color:var(--navy);
+  border:1px solid var(--blue-line);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.76rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:14px;
+}
+.doc-card h1{
+  font-size:clamp(1.6rem,3.6vw,2.2rem);
+  line-height:1.18;
+  color:var(--navy);
+  letter-spacing:-.02em;
+  margin-bottom:10px;
+}
+.doc-card h1:focus{outline:none}
+.doc-lead{
+  color:var(--soft);
+  font-size:1rem;
+  margin-bottom:22px;
+}
+.doc-list{
+  list-style:none;
+  padding:0;
+  display:grid;
+  gap:11px;
+  margin-bottom:24px;
+}
+.doc-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:13px 15px;
+  border-radius:var(--radius-md);
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--ink);
+  font-size:.99rem;
+}
+.doc-num{
+  width:26px;
+  height:26px;
+  border-radius:8px;
+  background:var(--navy);
+  color:#ffffff;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.8rem;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  flex:none;
+  margin-top:1px;
+}
+.overview-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:12px;
+  margin-top:8px;
+}
+.ov-box{
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:14px 16px;
+  background:#ffffff;
+}
+.ov-box strong{
+  display:block;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:1.35rem;
+  color:var(--navy);
+  font-variant-numeric:tabular-nums;
+}
+.ov-box span{font-size:.84rem;color:var(--soft)}
+
+/* Results & Review summary screen */
+.results-hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:22px;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-top:4px solid var(--navy);
+  border-radius:var(--radius-lg);
+  padding:clamp(22px,3.4vw,32px);
+  box-shadow:var(--shadow-md);
+  margin-bottom:20px;
+}
+.rh-info{min-width:0;flex:1 1 260px}
+.rh-info h1{
+  font-size:clamp(1.5rem,3.2vw,2.1rem);
+  color:var(--navy);
+  margin:8px 0 6px;
+  line-height:1.18;
+}
+.rh-info h1:focus{outline:none}
+.rh-info p{color:var(--soft);font-size:.98rem}
+.ring-wrap{
+  width:132px;
+  height:132px;
+  position:relative;
+  flex:none;
+  display:grid;
+  place-items:center;
+}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-center{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.ring-center strong{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:1.65rem;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.05;
+  font-variant-numeric:tabular-nums;
+}
+.ring-center span{
+  font-size:.72rem;
+  font-weight:700;
+  color:var(--soft);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-top:2px;
+}
+.res-stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;
+  margin-bottom:20px;
+}
+.stat-card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:14px 16px;
+}
+.stat-card strong{
+  display:block;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:1.55rem;
+  font-weight:800;
+  line-height:1.15;
+  font-variant-numeric:tabular-nums;
+}
+.stat-card span{font-size:.82rem;color:var(--soft);font-weight:600}
+.stat-card.s-good strong{color:var(--good)}
+.stat-card.s-bad strong{color:var(--bad)}
+.stat-card.s-flag strong{color:var(--gold)}
+.stat-card.s-un strong{color:var(--ink-2)}
+
+.sec-breakdown{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:20px 22px;
+  margin-bottom:20px;
+}
+.sec-breakdown h2,.review-card h2{
+  font-size:1.02rem;
+  color:var(--navy);
+  margin-bottom:14px;
+}
+.sb-row{
+  margin-bottom:13px;
+}
+.sb-row:last-child{margin-bottom:0}
+.sb-head{
+  display:flex;
+  justify-content:space-between;
+  font-size:.9rem;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.sb-head span:last-child{color:var(--soft);font-variant-numeric:tabular-nums}
+.sb-track{
+  width:100%;
+  height:10px;
+  border-radius:999px;
+  background:var(--surface-2);
+  overflow:hidden;
+}
+.sb-fill{
+  height:100%;
+  border-radius:999px;
+  background:var(--navy);
+  transition:width .4s ease;
+}
+
+.review-card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:20px 22px;
+}
+.review-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:14px;
+}
+.review-head h2{margin:0}
+.filter-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.fpill{
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:#ffffff;
+  color:var(--ink-2);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.78rem;
+  font-weight:700;
+}
+.fpill:hover{border-color:var(--navy);color:var(--navy)}
+.fpill.active{background:var(--navy);border-color:var(--navy);color:#ffffff}
+.rev-list{
+  display:grid;
+  gap:8px;
+}
+.rev-item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 13px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--line);
+  background:#ffffff;
+  text-align:left;
+  transition:border-color .15s,background .15s;
+}
+.rev-item:hover{border-color:var(--navy);background:var(--surface)}
+.rev-num{
+  width:34px;
+  height:34px;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-weight:800;
+  font-size:.86rem;
+  background:var(--surface-2);
+  color:var(--ink-2);
+}
+.rev-item.right .rev-num{background:var(--good-bg);color:var(--good)}
+.rev-item.wrong .rev-num{background:var(--bad-bg);color:var(--bad)}
+.rev-body{flex:1;min-width:0}
+.rev-q{
+  font-weight:700;
+  color:var(--ink);
+  font-size:.94rem;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.rev-meta{font-size:.78rem;color:var(--soft)}
+.rev-tag{
+  flex:none;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.72rem;
+  font-weight:800;
+  padding:3px 9px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+.rev-tag.right{background:var(--good-bg);color:var(--good)}
+.rev-tag.wrong{background:var(--bad-bg);color:var(--bad)}
+.rev-tag.un{background:var(--surface-2);color:var(--soft)}
+.rev-empty{
+  padding:18px;
+  text-align:center;
+  color:var(--soft);
+  font-size:.92rem;
+}
+
+/* =========================================================
+   BOTTOM STICKY NAVIGATION BAR (BACK / STATUS / NEXT)
+   ========================================================= */
+.bottombar{
+  position:sticky;
+  bottom:0;
+  z-index:25;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bottombar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:var(--bottombar-h);
+  padding:10px clamp(14px,3.2vw,32px);
+  max-width:960px;
+  width:100%;
+  margin:0 auto;
+}
+.bottombar-inner.wide{max-width:1100px}
+.nav-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:46px;
+  min-width:120px;
+  padding:0 20px;
+  border-radius:11px;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.92rem;
+  font-weight:700;
+  white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s,transform .12s,box-shadow .15s;
+}
+.nav-btn:active:not(:disabled){transform:translateY(1px)}
+.nav-btn-back{
+  background:#ffffff;
+  color:var(--navy);
+  border:1.5px solid var(--line-strong);
+}
+.nav-btn-back:hover:not(:disabled){
+  background:var(--surface);
+  border-color:var(--navy);
+}
+.nav-btn-back:disabled{
+  opacity:.42;
+  color:var(--soft);
+  border-color:var(--line);
+}
+.nav-btn-next{
+  background:var(--navy);
+  color:#ffffff;
+  border:1.5px solid var(--navy);
+  box-shadow:0 4px 12px rgba(15,42,86,.2);
+}
+.nav-btn-next:hover:not(:disabled){
+  background:var(--navy-hover);
+  border-color:var(--navy-hover);
+  box-shadow:0 6px 16px rgba(15,42,86,.26);
+}
+.nav-btn-next.finish{
+  background:linear-gradient(135deg,#0f7a4c 0%,#0b603b 100%);
+  border-color:#0f7a4c;
+  box-shadow:0 4px 12px rgba(15,122,76,.22);
+}
+.nav-btn-next.finish:hover{filter:brightness(1.06)}
+.bb-center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-width:0;
+}
+.bb-count{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.86rem;
+  font-weight:800;
+  color:var(--navy);
+  font-variant-numeric:tabular-nums;
+}
+.bb-sub{
+  font-size:.74rem;
+  color:var(--soft);
+  white-space:nowrap;
+}
+
+/* Custom in-page confirm dialog for Reset */
+dialog.portal-modal{
+  margin:auto;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:24px;
+  max-width:410px;
+  width:calc(100vw - 32px);
+  background:#ffffff;
+  color:var(--ink);
+  box-shadow:0 24px 60px rgba(8,25,54,.28);
+}
+dialog.portal-modal::backdrop{
+  background:rgba(8,25,54,.5);
+  backdrop-filter:blur(3px);
+}
+.modal-title{
+  font-size:1.15rem;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+.modal-desc{
+  color:var(--soft);
+  font-size:.94rem;
+  margin-bottom:20px;
+}
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+.modal-btn{
+  min-height:40px;
+  padding:0 16px;
+  border-radius:9px;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.86rem;
+  font-weight:700;
+  border:1px solid var(--line-strong);
+  background:#ffffff;
+  color:var(--ink);
+}
+.modal-btn:hover{background:var(--surface)}
+.modal-btn.danger{
+  background:var(--bad);
+  border-color:var(--bad);
+  color:#ffffff;
+}
+.modal-btn.danger:hover{filter:brightness(1.06)}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS — Every Screen Size
+   ========================================================= */
+
+/* Compact docked laptop */
+@media (max-width:1100px){
+  nav#side{width:252px}
+  body.closed nav#side{margin-left:-252px}
+}
+
+/* Overlay drawer: tablets, phones, and short landscape screens */
+/* Keep this EXACT query in sync with MOBILE_QUERY in the script. */
+@media (max-width:899px), (max-height:500px){
+  nav#side{
+    position:fixed;
+    inset:0 auto 0 0;
+    width:min(290px,86vw);
+    padding-left:env(safe-area-inset-left);
+    box-shadow:10px 0 30px rgba(15,23,42,.14);
+    transition:transform .24s ease,visibility 0s linear 0s;
+  }
+  body.closed nav#side{
+    margin-left:0;
+    transform:translateX(-100%);
+    transition:transform .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .28s;
+  }
+  .side-head{padding-top:max(16px,env(safe-area-inset-top))}
+  .nav-close{display:grid}
+  body:not(.closed) .backdrop{display:block;animation:fade .2s ease}
+  .kbd-hint{display:none}
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* Phones */
+@media (max-width:600px){
+  :root{--topbar-h:58px;--bottombar-h:66px}
+  .topbar-inner{gap:8px;padding:8px 12px}
+  #toggle{min-height:40px;padding:0 11px;font-size:.82rem}
+  .tb-section{display:none}
+  .tb-portal{font-size:.78rem}
+  .timer-btn{min-height:38px;padding:0 9px;font-size:.8rem;gap:5px}
+  .score-pill{min-height:38px;padding:0 9px;font-size:.78rem}
+  .score-pill .score-word{display:none}
+  .stage{padding:14px 12px 22px}
+  .q-card{padding:18px 15px;border-radius:14px}
+  .q-stem{margin-bottom:16px}
+  .opt{min-height:52px;padding:11px 12px;gap:11px}
+  .opt-key{width:30px;height:30px;font-size:.82rem}
+  .opt-text{font-size:.96rem}
+  .opt-status .st-text{display:none}
+  .bottombar-inner{padding:9px 12px;gap:8px}
+  .nav-btn{min-width:104px;min-height:46px;padding:0 14px;font-size:.88rem}
+  .bb-sub{display:none}
+  .results-hero{justify-content:center;text-align:center}
+  .rh-info{flex-basis:100%}
+  .rev-tag{display:none}
+}
+
+/* Very narrow phones (320px–390px) */
+@media (max-width:390px){
+  .toggle-label{display:none}
+  #toggle{width:40px;padding:0}
+  .tb-portal{font-size:.74rem}
+  .score-pill{display:none}
+  .nav-btn{min-width:92px;padding:0 12px;font-size:.84rem}
+  .q-meta{gap:8px}
+  .badge-topic{display:none}
+}
+
+/* Short landscape viewports */
+@media (max-height:500px){
+  :root{--topbar-h:50px;--bottombar-h:56px}
+  .topbar-inner{padding-top:6px;padding-bottom:6px}
+  .stage{padding-top:12px;padding-bottom:14px}
+  .bottombar-inner{padding-top:6px;padding-bottom:6px}
+  .nav-btn{min-height:40px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    transition-duration:.01ms !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+  }
+}
+</style>
+</head>
+<body class="closed">
+
+<nav id="side" aria-label="GAT Exam Navigation"></nav>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+<main>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="tb-left">
+        <button id="toggle" type="button" aria-controls="side" aria-expanded="false" aria-label="Toggle exam menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span class="toggle-label">Menu</span>
+        </button>
+        <div class="tb-title-wrap">
+          <span class="tb-portal">AAU GAT Portal</span>
+          <span class="tb-section" id="tbSection">Verbal Reasoning</span>
+        </div>
+      </div>
+
+      <div class="tb-right">
+        <button id="timerBtn" class="timer-btn" type="button" title="Click to pause or resume timer" aria-label="Exam timer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+          <span id="timerText">3:00:00</span>
+        </button>
+        <div id="scorePill" class="score-pill" role="status" aria-live="polite">
+          <span class="score-word">Score:</span> <b id="scoreVal">0/0</b>
+        </div>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <section class="stage" id="stage" aria-live="polite"></section>
+
+  <footer class="bottombar">
+    <div class="bottombar-inner" id="bottomInner">
+      <button id="backBtn" class="nav-btn nav-btn-back" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span>Back</span>
+      </button>
+
+      <div class="bb-center">
+        <div class="bb-count" id="bbCount">Question 1 of 16</div>
+        <div class="bb-sub" id="bbSub">0 answered</div>
+      </div>
+
+      <button id="nextBtn" class="nav-btn nav-btn-next" type="button">
+        <span id="nextLabel">Next</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+</main>
+
+<dialog class="portal-modal" id="resetModal" aria-labelledby="resetTitle">
+  <h3 class="modal-title" id="resetTitle">Reset exam attempt?</h3>
+  <p class="modal-desc">This will clear all your selected answers, remove review flags, and reset the timer back to 3:00:00.</p>
+  <div class="modal-actions">
+    <button type="button" class="modal-btn" id="cancelReset">Cancel</button>
+    <button type="button" class="modal-btn danger" id="confirmReset">Reset Exam</button>
+  </div>
+</dialog>
+
+<!-- External question banks (works offline via file:// and online) -->
+<script src="verbal.js"></script>
+<script src="quantitative.js"></script>
+<script src="logical.js"></script>
+
+<script>
+// Guide pages derived from UoG-GAT-DOC.pdf Introduction
+const guides = [
+  {
+    t: "About the GAT Exam",
+    n: [
+      "The Graduate Admission Test (GAT) evaluates verbal, quantitative, and analytical reasoning skills for admission to graduate programs.",
+      "Part I — Verbal Reasoning assesses reading comprehension, analogies, antonyms, grammar, vocabulary, and summary completion (60 questions).",
+      "Part II — Quantitative Reasoning measures arithmetic, algebra, geometry, sets, basic statistics, and probability (111 questions).",
+      "Part III — Analytical & Logical Reasoning tests deductive logic, coding, family relations, patterns, clocks, and Venn diagrams (39 questions).",
+      "All questions, options, answers, and explanations in this portal are loaded directly from verbal.js, quantitative.js, and logical.js (imported from UoG-GAT-DOC.pdf)."
+    ]
+  },
+  {
+    t: "How to Use This Portal",
+    n: [
+      "Each screen displays a single question. Use the Back and Next buttons below (or ← / → arrow keys) to move through the exam.",
+      "Use the sidebar sections and topics to jump straight to any topic or question number.",
+      "Select A–D (or press keys A–D / 1–4) to check your answer immediately and view the explanation.",
+      "Use the Flag button (or press F) to mark tricky questions for later review, and click Results & Review anytime for your score breakdown.",
+      "Click the countdown timer in the top bar whenever you want to pause or resume your practice session."
+    ]
+  }
+];
+
+const IMPORTED_SECTIONS = [
+  window.GAT_VERBAL,
+  window.GAT_QUANTITATIVE,
+  window.GAT_LOGICAL
+].filter(Boolean);
+
+const examSections = [];
+const flatQuestions = [];
+
+IMPORTED_SECTIONS.forEach(secData => {
+  const secObj = {
+    id: secData.id,
+    name: secData.name,
+    label: secData.label || secData.name,
+    shortLabel: secData.id === "verbal" ? "Verbal" : secData.id === "quantitative" ? "Quant" : "Logic",
+    topics: [],
+    qIndices: []
+  };
+  (secData.topics || []).forEach(topic => {
+    const tObj = {
+      title: topic.t,
+      notes: topic.n || [],
+      isPassage: Boolean(topic.isPassage),
+      qIndices: []
+    };
+    (topic.q || []).forEach(qArr => {
+      const idx = flatQuestions.length;
+      flatQuestions.push({
+        index: idx,
+        num: idx + 1,
+        section: secObj.name,
+        sectionId: secObj.id,
+        sectionLabel: secObj.label,
+        topicTitle: topic.t,
+        notes: tObj.notes,
+        isPassage: tObj.isPassage,
+        context: qArr[4] || "",
+        prompt: qArr[0],
+        options: qArr[1],
+        answerIdx: qArr[2],
+        explanation: qArr[3] || ""
+      });
+      tObj.qIndices.push(idx);
+      secObj.qIndices.push(idx);
+    });
+    secObj.topics.push(tObj);
+  });
+  examSections.push(secObj);
+});
+
+const TOTAL_Q = flatQuestions.length;
+const EXAM_DURATION_SEC = 180 * 60; // 3 hours full GAT session
+const LETTERS = "ABCDEF";
+
+// Must match the overlay media query in CSS above
+const MOBILE_QUERY = "(max-width: 899px), (max-height: 500px)";
+const mq = window.matchMedia(MOBILE_QUERY);
+const isMobile = () => mq.matches;
+const isOpen = () => !document.body.classList.contains("closed");
+
+// DOM references
+const side = document.getElementById("side");
+const backdrop = document.getElementById("backdrop");
+const main = document.querySelector("main");
+const toggle = document.getElementById("toggle");
+const stage = document.getElementById("stage");
+const tbSection = document.getElementById("tbSection");
+const timerBtn = document.getElementById("timerBtn");
+const timerText = document.getElementById("timerText");
+const scoreVal = document.getElementById("scoreVal");
+const progressFill = document.getElementById("progressFill");
+const bottomInner = document.getElementById("bottomInner");
+const backBtn = document.getElementById("backBtn");
+const nextBtn = document.getElementById("nextBtn");
+const nextLabel = document.getElementById("nextLabel");
+const bbCount = document.getElementById("bbCount");
+const bbSub = document.getElementById("bbSub");
+const resetModal = document.getElementById("resetModal");
+const cancelReset = document.getElementById("cancelReset");
+const confirmReset = document.getElementById("confirmReset");
+
+// App state
+const answers = new Map(); // qIndex -> chosen option index
+const flagged = new Set(); // qIndex
+let currentView = { type: "question", index: 0 };
+let tipOpen = false;
+let reviewFilter = "all";
+let secondsLeft = EXAM_DURATION_SEC;
+let timerPaused = false;
+let timerId = null;
+
+// Element helper
+function el(tag, text, cls){
+  const e = document.createElement(tag);
+  if (text !== undefined && text !== null && text !== "") e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function svgEl(markup){
+  const t = document.createElement("template");
+  t.innerHTML = markup.trim();
+  return t.content.firstChild;
+}
+
+// Inline SVG icons
+const ICONS = {
+  book: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  verbal: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  quant: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>`,
+  logic: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>`,
+  chev: `<svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`,
+  close: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+  flag: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
+  flagFill: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
+  bulb: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>`,
+  check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+  x: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+  chart: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+  reset: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>`,
+  crest: `<svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path d="M16 2.5L27 6.5V15.5C27 22.4 22.2 27.6 16 29.8C9.8 27.6 5 22.4 5 15.5V6.5L16 2.5Z" fill="#0d254e" stroke="#f5b82e" stroke-width="2"/>
+    <path d="M10.5 11.5C12.8 11.5 14.8 12.2 16 13.4C17.2 12.2 19.2 11.5 21.5 11.5V20.5C19.2 20.5 17.2 21.1 16 22.2C14.8 21.1 12.8 20.5 10.5 20.5V11.5Z" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+    <line x1="16" y1="13.4" x2="16" y2="22.2" stroke="#f5b82e" stroke-width="1.8"/>
+    <circle cx="16" cy="8.2" r="1.4" fill="#f5b82e"/>
+  </svg>`
+};
+
+function getScoreCounts(){
+  let right = 0, wrong = 0;
+  answers.forEach((pick, idx) => {
+    if (pick === flatQuestions[idx].answerIdx) right++;
+    else wrong++;
+  });
+  return { right, wrong, answered: answers.size, unanswered: TOTAL_Q - answers.size };
+}
+
+function formatTime(sec){
+  const s = Math.max(0, sec);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+  return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+}
+
+function updateTimerUI(){
+  timerText.textContent = formatTime(secondsLeft);
+  timerBtn.classList.toggle("paused", timerPaused && secondsLeft > 0);
+  timerBtn.classList.toggle("urgent", secondsLeft > 0 && secondsLeft <= 120 && !timerPaused);
+  timerBtn.title = timerPaused ? "Timer paused — click to resume" : "Click to pause timer";
+}
+
+function startTimer(){
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(() => {
+    if (timerPaused || currentView.type === "results") return;
+    if (secondsLeft > 0) {
+      secondsLeft--;
+      updateTimerUI();
+    } else {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }, 1000);
+  updateTimerUI();
+}
+
+/* ---------- Sidebar Drawer Control ---------- */
+function setNav(open, opts){
+  document.body.classList.toggle("closed", !open);
+  toggle.setAttribute("aria-expanded", String(open));
+  side.inert = !open;
+  const overlay = open && isMobile();
+  main.inert = overlay;
+  document.documentElement.classList.toggle("lock", overlay);
+  if (opts && opts.focus) {
+    if (open) {
+      const first = side.querySelector(".nav-close") || side.querySelector("button");
+      if (first) first.focus();
+    } else {
+      toggle.focus();
+    }
+  }
+}
+
+/* ---------- Build Sidebar (Clean & Simplistic) ---------- */
+const sideRefs = {
+  answeredLabel: null,
+  spFill: null,
+  spMeta: null,
+  secCounts: new Map(),
+  secGroups: new Map(),
+  guideBtns: [],
+  topicBlocks: new Map(),
+  topicRows: new Map(),
+  qTiles: []
+};
+
+function buildSidebar(){
+  side.replaceChildren();
+
+  // Simple header
+  const head = el("div", "", "side-head");
+  const titleWrap = el("div");
+  titleWrap.append(
+    el("div", "AAU GAT", "brand-title"),
+    el("div", `${TOTAL_Q} real questions`, "brand-sub")
+  );
+
+  const closeBtn = el("button", "", "nav-close");
+  closeBtn.type = "button";
+  closeBtn.setAttribute("aria-label", "Close navigation menu");
+  closeBtn.append(svgEl(ICONS.close));
+  closeBtn.onclick = () => setNav(false, { focus: true });
+  head.append(titleWrap, closeBtn);
+
+  // Scroll area
+  const scroll = el("div", "", "side-scroll");
+
+  // Single minimal progress bar
+  const sp = el("div", "", "side-progress");
+  const spTop = el("div", "", "sp-top");
+  spTop.append(el("span", "Progress", "sp-label"));
+  sideRefs.answeredLabel = el("span", `0 / ${TOTAL_Q}`, "sp-val");
+  spTop.append(sideRefs.answeredLabel);
+
+  const spBar = el("div", "", "sp-bar");
+  sideRefs.spFill = el("div", "", "sp-fill");
+  spBar.append(sideRefs.spFill);
+
+  sideRefs.spMeta = el("div", "0 correct · 0 flagged", "sp-meta");
+  sp.append(spTop, spBar, sideRefs.spMeta);
+  scroll.append(sp);
+
+  // Clean flat sections list
+  examSections.forEach((sec, sIdx) => {
+    const details = el("details", "", "side-group");
+    details.open = sIdx === 0;
+
+    const summary = el("summary");
+    summary.append(el("span", sec.name, "sum-title"));
+
+    const sRight = el("span", "", "sum-right");
+    const countPill = el("span", `0/${sec.qIndices.length}`, "sec-count");
+    sRight.append(countPill, svgEl(ICONS.chev));
+    summary.append(sRight);
+
+    const body = el("div", "", "group-body");
+    sec.topics.forEach(topic => {
+      const tb = el("div", "", "topic-block");
+      const tRow = el("button", "", "topic-row");
+      tRow.type = "button";
+      tRow.append(el("span", topic.title), el("span", String(topic.qIndices.length), "topic-cnt"));
+      tRow.onclick = () => goTo({ type: "question", index: topic.qIndices[0] }, true);
+
+      sideRefs.topicBlocks.set(topic.title, tb);
+      sideRefs.topicRows.set(topic.title, tRow);
+
+      // Question numbers only expand under the active topic
+      const grid = el("div", "", "q-grid");
+      topic.qIndices.forEach(qIdx => {
+        const tile = el("button", String(qIdx + 1), "q-tile");
+        tile.type = "button";
+        tile.setAttribute("aria-label", `Question ${qIdx + 1}: ${topic.title}`);
+        tile.onclick = () => goTo({ type: "question", index: qIdx }, true);
+        sideRefs.qTiles[qIdx] = tile;
+        grid.append(tile);
+      });
+
+      tb.append(tRow, grid);
+      body.append(tb);
+    });
+
+    details.append(summary, body);
+    sideRefs.secCounts.set(sec.name, countPill);
+    sideRefs.secGroups.set(sec.name, details);
+    scroll.append(details);
+  });
+
+  // Simple Instructions accordion
+  const guideGroup = el("details", "", "side-group");
+  guideGroup.open = false;
+  const gSum = el("summary");
+  gSum.append(el("span", "Instructions", "sum-title"), svgEl(ICONS.chev));
+
+  const gBody = el("div", "", "group-body");
+  guides.forEach((g, idx) => {
+    const b = el("button", g.t, "guide-link");
+    b.type = "button";
+    b.onclick = () => goTo({ type: "guide", index: idx }, true);
+    sideRefs.guideBtns.push(b);
+    gBody.append(b);
+  });
+  guideGroup.append(gSum, gBody);
+  sideRefs.secGroups.set("guides", guideGroup);
+  scroll.append(guideGroup);
+
+  // Quiet simple footer
+  const foot = el("div", "", "side-foot");
+  const summaryBtn = el("button", "", "sf-btn");
+  summaryBtn.type = "button";
+  summaryBtn.append(svgEl(ICONS.chart), el("span", "Results"));
+  summaryBtn.onclick = () => goTo({ type: "results" }, true);
+
+  const resetBtn = el("button", "Reset", "sf-btn quiet");
+  resetBtn.type = "button";
+  resetBtn.onclick = () => {
+    if (resetModal.showModal) resetModal.showModal();
+  };
+  foot.append(summaryBtn, resetBtn);
+
+  side.append(head, scroll, foot);
+}
+
+/* ---------- Sync Sidebar, Header & Progress ---------- */
+function syncChrome(){
+  const stats = getScoreCounts();
+  const pct = TOTAL_Q ? Math.round((stats.answered / TOTAL_Q) * 100) : 0;
+
+  // Header & sidebar counters
+  scoreVal.textContent = `${stats.right}/${stats.answered}`;
+  sideRefs.answeredLabel.textContent = `${stats.answered} / ${TOTAL_Q}`;
+  sideRefs.spFill.style.width = `${pct}%`;
+  sideRefs.spMeta.textContent = `${stats.right} correct · ${flagged.size} flagged`;
+
+  // Top progress bar reflects current screen position or completion
+  if (currentView.type === "question") {
+    progressFill.style.width = `${((currentView.index + 1) / TOTAL_Q) * 100}%`;
+    tbSection.textContent = flatQuestions[currentView.index].sectionLabel;
+  } else if (currentView.type === "guide") {
+    progressFill.style.width = `${pct}%`;
+    tbSection.textContent = guides[currentView.index].t;
+  } else {
+    progressFill.style.width = "100%";
+    tbSection.textContent = "Exam Summary & Review";
+  }
+
+  // Update per-section counts
+  examSections.forEach(sec => {
+    const doneCount = sec.qIndices.filter(i => answers.has(i)).length;
+    const pill = sideRefs.secCounts.get(sec.name);
+    if (pill) {
+      pill.textContent = `${doneCount}/${sec.qIndices.length}`;
+      pill.classList.toggle("done", doneCount === sec.qIndices.length);
+    }
+  });
+
+  // Highlight active topic & expand ONLY its question numbers
+  const activeQ = currentView.type === "question" ? currentView.index : -1;
+  const activeTopic = activeQ >= 0 ? flatQuestions[activeQ].topicTitle : null;
+
+  sideRefs.topicRows.forEach((btn, title) => {
+    btn.classList.toggle("active", title === activeTopic);
+  });
+  sideRefs.topicBlocks.forEach((blk, title) => {
+    blk.classList.toggle("active", title === activeTopic);
+  });
+
+  sideRefs.qTiles.forEach((tile, idx) => {
+    const isCurrent = idx === activeQ;
+    const isFlag = flagged.has(idx);
+    const hasAns = answers.has(idx);
+    const isRight = hasAns && answers.get(idx) === flatQuestions[idx].answerIdx;
+
+    tile.classList.toggle("current", isCurrent);
+    tile.classList.toggle("flagged", isFlag);
+    tile.classList.toggle("right", hasAns && isRight);
+    tile.classList.toggle("wrong", hasAns && !isRight);
+    tile.setAttribute("aria-current", isCurrent ? "true" : "false");
+  });
+
+  // Update guide buttons
+  sideRefs.guideBtns.forEach((btn, idx) => {
+    btn.classList.toggle("on", currentView.type === "guide" && currentView.index === idx);
+  });
+
+  // Auto-open section containing active view
+  if (currentView.type === "question") {
+    const g = sideRefs.secGroups.get(flatQuestions[currentView.index].section);
+    if (g && !g.open) g.open = true;
+  } else if (currentView.type === "guide") {
+    const g = sideRefs.secGroups.get("guides");
+    if (g) g.open = true;
+  }
+
+  // Bottom Back / Next bar
+  if (currentView.type === "question") {
+    const idx = currentView.index;
+    const isLast = idx === TOTAL_Q - 1;
+    backBtn.disabled = idx === 0;
+    nextBtn.disabled = false;
+    nextBtn.classList.toggle("finish", isLast);
+    nextLabel.textContent = isLast ? "Finish & Review" : "Next";
+    bbCount.textContent = `Question ${idx + 1} of ${TOTAL_Q}`;
+    bbSub.textContent = `${stats.answered} answered${flagged.size ? ` · ${flagged.size} flagged` : ""}`;
+  } else if (currentView.type === "guide") {
+    const idx = currentView.index;
+    backBtn.disabled = idx === 0;
+    nextBtn.disabled = false;
+    nextBtn.classList.remove("finish");
+    nextLabel.textContent = idx < guides.length - 1 ? "Study Plan" : "Start Question 1";
+    bbCount.textContent = `Guide ${idx + 1} of ${guides.length}`;
+    bbSub.textContent = guides[idx].t;
+  } else {
+    backBtn.disabled = false;
+    nextBtn.disabled = false;
+    nextBtn.classList.remove("finish");
+    nextLabel.textContent = "Back to Q1";
+    bbCount.textContent = "Summary";
+    bbSub.textContent = `${stats.right} / ${TOTAL_Q} correct`;
+  }
+}
+
+/* ---------- Render Views ---------- */
+function renderQuestion(idx, moveFocus){
+  const q = flatQuestions[idx];
+  const hasContext = Boolean(q.context);
+  const hasPassage = (q.isPassage && q.notes.length > 0) || hasContext;
+  stage.classList.toggle("wide", hasPassage);
+  bottomInner.classList.toggle("wide", hasPassage);
+
+  const wrap = el("div", "", "view-enter");
+
+  // Meta row
+  const meta = el("div", "", "q-meta");
+  const badges = el("div", "", "q-badges");
+  badges.append(
+    el("span", `Question ${q.num} of ${TOTAL_Q}`, "badge badge-num"),
+    el("span", q.sectionLabel, "badge badge-sec"),
+    el("span", q.topicTitle, "badge badge-topic")
+  );
+
+  const tools = el("div", "", "q-tools");
+
+  // Optional topic tip button (when topic notes are NOT already shown as a passage)
+  let tipPanel = null;
+  if (!(q.isPassage && q.notes.length > 0) && q.notes.length > 0) {
+    const tipBtn = el("button", "", `tool-btn${tipOpen ? " tip-open" : ""}`);
+    tipBtn.type = "button";
+    tipBtn.setAttribute("aria-expanded", String(tipOpen));
+    tipBtn.append(svgEl(ICONS.bulb), el("span", tipOpen ? "Hide Tip" : "Topic Tip"));
+    tipBtn.onclick = () => {
+      tipOpen = !tipOpen;
+      tipPanel.classList.toggle("open", tipOpen);
+      tipBtn.classList.toggle("tip-open", tipOpen);
+      tipBtn.setAttribute("aria-expanded", String(tipOpen));
+      tipBtn.querySelector("span").textContent = tipOpen ? "Hide Tip" : "Topic Tip";
+    };
+    tools.append(tipBtn);
+
+    tipPanel = el("div", "", `tip-panel${tipOpen ? " open" : ""}`);
+    tipPanel.append(el("strong", `${q.topicTitle} — Quick Tip`));
+    const ul = el("ul");
+    q.notes.forEach(n => ul.append(el("li", n)));
+    tipPanel.append(ul);
+  }
+
+  // Flag for Review toggle
+  const isFlag = flagged.has(idx);
+  const flagBtn = el("button", "", `tool-btn${isFlag ? " active" : ""}`);
+  flagBtn.type = "button";
+  flagBtn.setAttribute("data-flag", "1");
+  flagBtn.setAttribute("aria-pressed", String(isFlag));
+  flagBtn.append(svgEl(isFlag ? ICONS.flagFill : ICONS.flag), el("span", isFlag ? "Flagged" : "Flag"));
+  flagBtn.onclick = () => {
+    if (flagged.has(idx)) flagged.delete(idx);
+    else flagged.add(idx);
+    const nowFlag = flagged.has(idx);
+    flagBtn.classList.toggle("active", nowFlag);
+    flagBtn.setAttribute("aria-pressed", String(nowFlag));
+    flagBtn.replaceChildren(svgEl(nowFlag ? ICONS.flagFill : ICONS.flag), el("span", nowFlag ? "Flagged" : "Flag"));
+    syncChrome();
+  };
+  tools.append(flagBtn);
+  meta.append(badges, tools);
+  wrap.append(meta);
+  if (tipPanel) wrap.append(tipPanel);
+
+  // Split container (passage + question card)
+  const split = el("div", "", `split-wrap${hasPassage ? " has-passage" : ""}`);
+
+  if (hasPassage) {
+    const isDataCard = hasContext && !(q.isPassage && q.notes.length > 0) && (q.context.includes("|") || q.context.includes("•"));
+    const pCard = el("aside", "", `passage-card${isDataCard ? " is-data" : ""}`);
+    const pLabel = el("div", "", "passage-label");
+    const labelText = hasContext && !(q.isPassage && q.notes.length > 0) ? "Reference Data" : "Reading Passage";
+    pLabel.append(svgEl(ICONS.book), document.createTextNode(labelText));
+    pCard.append(pLabel);
+    if (hasContext) {
+      pCard.append(el("p", q.context, "passage-text"));
+    } else {
+      q.notes.forEach(line => {
+        const clean = line.replace(/^Passage:\s*/i, "");
+        pCard.append(el("p", clean, "passage-text"));
+      });
+    }
+    split.append(pCard);
+  }
+
+  // Question card
+  const card = el("div", "", "q-card");
+  const stem = el("h1", q.prompt, "q-stem");
+  stem.tabIndex = -1;
+  card.append(stem, el("div", "Select one answer:", "q-prompt-hint"));
+
+  const optWrap = el("div", "", "options");
+  optWrap.setAttribute("role", "group");
+  optWrap.setAttribute("aria-label", `Choices for question ${q.num}`);
+
+  const whyBox = el("div", "", "why-box");
+
+  const buttons = q.options.map((text, optIdx) => {
+    const btn = el("button", "", "opt");
+    btn.type = "button";
+    btn.append(
+      el("span", LETTERS[optIdx] || String(optIdx + 1), "opt-key"),
+      el("span", text, "opt-text")
+    );
+    btn.onclick = () => selectAnswer(idx, optIdx);
+    optWrap.append(btn);
+    return btn;
+  });
+
+  card.append(optWrap);
+
+  function applyReveal(){
+    if (!answers.has(idx)) return;
+    const pick = answers.get(idx);
+    const isCorrect = pick === q.answerIdx;
+
+    buttons.forEach((b, bi) => {
+      b.disabled = true;
+      b.classList.remove("right", "wrong", "dimmed");
+      const oldStatus = b.querySelector(".opt-status");
+      if (oldStatus) oldStatus.remove();
+
+      if (bi === q.answerIdx) {
+        b.classList.add("right");
+        const st = el("span", "", "opt-status");
+        st.append(svgEl(ICONS.check), el("span", "Correct", "st-text"));
+        b.append(st);
+      } else if (bi === pick) {
+        b.classList.add("wrong");
+        const st = el("span", "", "opt-status");
+        st.append(svgEl(ICONS.x), el("span", "Your pick", "st-text"));
+        b.append(st);
+      } else {
+        b.classList.add("dimmed");
+      }
+    });
+
+    whyBox.className = `why-box${isCorrect ? "" : " was-wrong"}`;
+    const wh = el("div", "", "why-head");
+    wh.append(
+      svgEl(isCorrect ? ICONS.check : ICONS.x),
+      document.createTextNode(isCorrect ? "Correct Answer — Explanation" : `Incorrect (Answer: ${LETTERS[q.answerIdx]}) — Explanation`)
+    );
+    whyBox.replaceChildren(wh, el("p", q.explanation));
+    if (!whyBox.parentNode) card.append(whyBox);
+  }
+
+  function selectAnswer(qIdx, optIdx){
+    if (answers.has(qIdx)) return;
+    answers.set(qIdx, optIdx);
+    applyReveal();
+    syncChrome();
+  }
+
+  if (answers.has(idx)) applyReveal();
+  split.append(card);
+  wrap.append(split);
+
+  // Subtle keyboard hint for desktop
+  const kbd = el("div", "", "kbd-hint");
+  const kLeft = el("div", "", "kbd-group");
+  kLeft.innerHTML = `<kbd>A</kbd>–<kbd>${LETTERS[q.options.length - 1]}</kbd> select &nbsp;·&nbsp; <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;·&nbsp; <kbd>F</kbd> flag`;
+  const kRight = el("div", "", "kbd-group");
+  kRight.textContent = "AAU GAT Portal · Real GAT Question Bank";
+  kbd.append(kLeft, kRight);
+  wrap.append(kbd);
+
+  stage.replaceChildren(wrap);
+  if (moveFocus) stem.focus({ preventScroll: true });
+}
+
+function renderGuide(idx, moveFocus){
+  stage.classList.remove("wide");
+  bottomInner.classList.remove("wide");
+  const g = guides[idx];
+
+  const wrap = el("div", "", "view-enter");
+  const card = el("div", "", "doc-card");
+  card.append(el("span", "AAU GAT Portal · Guide", "doc-eyebrow"));
+  const h = el("h1", g.t);
+  h.tabIndex = -1;
+  card.append(h);
+  card.append(el("p", idx === 0 ? "Official exam overview for the imported UoG-GAT-DOC.pdf question bank." : "Quick guide to navigating all 210 questions in the AAU GAT Portal.", "doc-lead"));
+
+  const list = el("ul", "", "doc-list");
+  g.n.forEach((line, i) => {
+    const li = el("li");
+    li.append(el("span", String(i + 1), "doc-num"), el("span", line));
+    list.append(li);
+  });
+  card.append(list);
+
+  if (idx === 0) {
+    const grid = el("div", "", "overview-grid");
+    [
+      [String(TOTAL_Q), "Real GAT questions"],
+      [String(examSections.length), "Core GAT sections"],
+      ["3 hrs", "Full practice timer"],
+      ["Instant", "Keys & explanations"]
+    ].forEach(([val, lbl]) => {
+      const box = el("div", "", "ov-box");
+      box.append(el("strong", val), el("span", lbl));
+      grid.append(box);
+    });
+    card.append(grid);
+  }
+
+  wrap.append(card);
+  stage.replaceChildren(wrap);
+  if (moveFocus) h.focus({ preventScroll: true });
+}
+
+function renderResults(moveFocus){
+  stage.classList.remove("wide");
+  bottomInner.classList.remove("wide");
+  const stats = getScoreCounts();
+  const pct = TOTAL_Q ? Math.round((stats.right / TOTAL_Q) * 100) : 0;
+  const elapsed = Math.max(0, EXAM_DURATION_SEC - secondsLeft);
+  const r = 52;
+  const circ = 2 * Math.PI * r;
+  const dash = circ - (pct / 100) * circ;
+
+  const wrap = el("div", "", "view-enter");
+
+  // Hero card with SVG score ring
+  const hero = el("div", "", "results-hero");
+  const info = el("div", "", "rh-info");
+  info.append(el("span", "AAU GAT Portal · Results Summary", "doc-eyebrow"));
+  const h = el("h1", stats.answered === 0 ? "Ready to review your test?" : pct >= 75 ? "Strong performance!" : pct >= 50 ? "Solid progress — keep going!" : "Good practice — review mistakes");
+  h.tabIndex = -1;
+  info.append(h);
+  info.append(el("p", `You answered ${stats.answered} of ${TOTAL_Q} questions (${stats.right} correct) in ${formatTime(elapsed)}. Click any question below to revisit it.`));
+
+  const ringWrap = el("div", "", "ring-wrap");
+  ringWrap.append(svgEl(`
+    <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+      <circle cx="66" cy="66" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="11"/>
+      <circle cx="66" cy="66" r="${r}" fill="none" stroke="${pct >= 70 ? "#0f7a4c" : pct >= 45 ? "#0f2a56" : "#b91c3a"}" stroke-width="11" stroke-linecap="round"
+        stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"/>
+    </svg>
+  `));
+  const rc = el("div", "", "ring-center");
+  rc.append(el("strong", `${pct}%`), el("span", "Score"));
+  ringWrap.append(rc);
+  hero.append(info, ringWrap);
+  wrap.append(hero);
+
+  // Stat cards
+  const sc = el("div", "", "res-stats");
+  [
+    ["s-good", stats.right, "Correct"],
+    ["s-bad", stats.wrong, "Incorrect"],
+    ["s-un", stats.unanswered, "Unanswered"],
+    ["s-flag", flagged.size, "Flagged"]
+  ].forEach(([cls, num, lbl]) => {
+    const c = el("div", "", `stat-card ${cls}`);
+    c.append(el("strong", String(num)), el("span", lbl));
+    sc.append(c);
+  });
+  wrap.append(sc);
+
+  // Section breakdown
+  const sb = el("div", "", "sec-breakdown");
+  sb.append(el("h2", "Section Breakdown"));
+  examSections.forEach(sec => {
+    const total = sec.qIndices.length;
+    const right = sec.qIndices.filter(i => answers.has(i) && answers.get(i) === flatQuestions[i].answerIdx).length;
+    const sPct = total ? Math.round((right / total) * 100) : 0;
+    const row = el("div", "", "sb-row");
+    const hd = el("div", "", "sb-head");
+    hd.append(el("span", sec.label), el("span", `${right} / ${total} (${sPct}%)`));
+    const tr = el("div", "", "sb-track");
+    const fl = el("div", "", "sb-fill");
+    fl.style.width = `${sPct}%`;
+    if (sPct >= 75) fl.style.background = "#0f7a4c";
+    tr.append(fl);
+    row.append(hd, tr);
+    sb.append(row);
+  });
+  wrap.append(sb);
+
+  // Question review list with filter pills
+  const rcCard = el("div", "", "review-card");
+  const rHead = el("div", "", "review-head");
+  rHead.append(el("h2", "Question Review"));
+
+  const pills = el("div", "", "filter-pills");
+  const list = el("div", "", "rev-list");
+
+  function drawList(){
+    list.replaceChildren();
+    const filtered = flatQuestions.filter(q => {
+      const has = answers.has(q.index);
+      const ok = has && answers.get(q.index) === q.answerIdx;
+      if (reviewFilter === "wrong") return has && !ok;
+      if (reviewFilter === "flagged") return flagged.has(q.index);
+      if (reviewFilter === "unanswered") return !has;
+      return true;
+    });
+
+    if (!filtered.length) {
+      list.append(el("div", "No questions match this filter.", "rev-empty"));
+      return;
+    }
+
+    filtered.forEach(q => {
+      const has = answers.has(q.index);
+      const ok = has && answers.get(q.index) === q.answerIdx;
+      const item = el("button", "", `rev-item${has ? (ok ? " right" : " wrong") : ""}`);
+      item.type = "button";
+      item.onclick = () => goTo({ type: "question", index: q.index }, true);
+
+      const num = el("span", String(q.num), "rev-num");
+      const body = el("div", "", "rev-body");
+      body.append(
+        el("div", q.prompt, "rev-q"),
+        el("div", `${q.sectionLabel} · ${q.topicTitle}${flagged.has(q.index) ? " · Flagged" : ""}`, "rev-meta")
+      );
+      const tag = el("span", has ? (ok ? "Correct" : "Wrong") : "Unanswered", `rev-tag ${has ? (ok ? "right" : "wrong") : "un"}`);
+      item.append(num, body, tag);
+      list.append(item);
+    });
+  }
+
+  [
+    ["all", "All"],
+    ["wrong", "Wrong"],
+    ["flagged", "Flagged"],
+    ["unanswered", "Unanswered"]
+  ].forEach(([key, label]) => {
+    const p = el("button", label, `fpill${reviewFilter === key ? " active" : ""}`);
+    p.type = "button";
+    p.onclick = () => {
+      reviewFilter = key;
+      pills.querySelectorAll(".fpill").forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      drawList();
+    };
+    pills.append(p);
+  });
+
+  drawList();
+  rHead.append(pills);
+  rcCard.append(rHead, list);
+  wrap.append(rcCard);
+
+  stage.replaceChildren(wrap);
+  if (moveFocus) h.focus({ preventScroll: true });
+}
+
+/* ---------- Navigation Dispatcher ---------- */
+function goTo(view, fromUser){
+  currentView = view;
+  if (view.type === "question") renderQuestion(view.index, fromUser);
+  else if (view.type === "guide") renderGuide(view.index, fromUser);
+  else renderResults(fromUser);
+
+  syncChrome();
+  updateTimerUI();
+  if (fromUser && isMobile()) setNav(false);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Event Wiring ---------- */
+backBtn.onclick = () => {
+  if (currentView.type === "question" && currentView.index > 0) {
+    goTo({ type: "question", index: currentView.index - 1 }, false);
+  } else if (currentView.type === "guide" && currentView.index > 0) {
+    goTo({ type: "guide", index: currentView.index - 1 }, false);
+  } else if (currentView.type === "results") {
+    goTo({ type: "question", index: TOTAL_Q - 1 }, false);
+  }
+};
+
+nextBtn.onclick = () => {
+  if (currentView.type === "question") {
+    if (currentView.index < TOTAL_Q - 1) {
+      goTo({ type: "question", index: currentView.index + 1 }, false);
+    } else {
+      goTo({ type: "results" }, false);
+    }
+  } else if (currentView.type === "guide") {
+    if (currentView.index < guides.length - 1) {
+      goTo({ type: "guide", index: currentView.index + 1 }, false);
+    } else {
+      goTo({ type: "question", index: 0 }, false);
+    }
+  } else {
+    goTo({ type: "question", index: 0 }, false);
+  }
+};
+
+timerBtn.onclick = () => {
+  if (secondsLeft <= 0) return;
+  timerPaused = !timerPaused;
+  updateTimerUI();
+};
+
+toggle.onclick = () => setNav(!isOpen(), isMobile() ? { focus: true } : undefined);
+backdrop.onclick = () => setNav(false, { focus: true });
+
+cancelReset.onclick = () => resetModal.close();
+confirmReset.onclick = () => {
+  answers.clear();
+  flagged.clear();
+  secondsLeft = EXAM_DURATION_SEC;
+  timerPaused = false;
+  reviewFilter = "all";
+  resetModal.close();
+  startTimer();
+  goTo({ type: "question", index: 0 }, true);
+};
+
+// Keyboard shortcuts (Escape, Left/Right arrows, A-D, F for flag)
+document.addEventListener("keydown", e => {
+  if (resetModal.open) return;
+  const tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+  if (e.key === "Escape" && isMobile() && isOpen()) {
+    setNav(false, { focus: true });
+    return;
+  }
+  if (isMobile() && isOpen()) return;
+
+  if (e.key === "ArrowLeft" && !backBtn.disabled) {
+    e.preventDefault();
+    backBtn.click();
+  } else if (e.key === "ArrowRight" && !nextBtn.disabled) {
+    e.preventDefault();
+    nextBtn.click();
+  } else if (currentView.type === "question") {
+    const k = e.key.toLowerCase();
+    const qIdx = currentView.index;
+    const q = flatQuestions[qIdx];
+    if (k === "f") {
+      const fb = stage.querySelector("[data-flag]");
+      if (fb) fb.click();
+      return;
+    }
+    const letterIdx = LETTERS.toLowerCase().indexOf(k);
+    const numIdx = ["1","2","3","4","5","6"].indexOf(k);
+    const choice = letterIdx >= 0 ? letterIdx : numIdx;
+    if (choice >= 0 && choice < q.options.length && !answers.has(qIdx)) {
+      const optBtns = stage.querySelectorAll(".opt");
+      if (optBtns[choice]) optBtns[choice].click();
+    }
+  }
+});
+
+// Keep sidebar layout synced when crossing responsive breakpoint
+function onBreakpoint(){ setNav(!isMobile()); }
+if (mq.addEventListener) mq.addEventListener("change", onBreakpoint);
+else if (mq.addListener) mq.addListener(onBreakpoint);
+
+// Initialize portal
+if (TOTAL_Q === 0) {
+  stage.innerHTML = `<div class="missing-data-box"><h2>Question files not loaded</h2><p>Make sure <strong>verbal.js</strong>, <strong>quantitative.js</strong>, and <strong>logical.js</strong> are in the same folder as <strong>index.html</strong>.</p></div>`;
+  backBtn.disabled = true;
+  nextBtn.disabled = true;
+} else {
+  buildSidebar();
+  setNav(!isMobile());
+  startTimer();
+  goTo({ type: "question", index: 0 }, false);
+}
+</script>
+</body>
+</html>
