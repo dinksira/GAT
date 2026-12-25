@@ -1357,6 +1357,200 @@ dialog.portal-modal::backdrop{
 .modal-btn.danger:hover{filter:brightness(1.06)}
 
 /* =========================================================
+   RIGHT MINI SIDEBAR — Minimal Line-Icon Rail (Hover for Text)
+   ========================================================= */
+#rside{
+  width:56px;
+  flex:none;
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  background:#f8fafc;
+  color:var(--ink);
+  border-left:1px solid var(--line);
+  z-index:58;
+  overflow:visible;
+  transition:margin-right .24s ease,visibility 0s linear 0s;
+}
+body.rclosed #rside{
+  margin-right:-56px;
+  visibility:hidden;
+  transition:margin-right .24s ease,visibility 0s linear .24s;
+}
+.rside-head{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 0 10px;
+  border-bottom:1px solid var(--line);
+  flex:none;
+}
+.rside-close{
+  width:34px;
+  height:34px;
+  border:1px solid transparent;
+  border-radius:9px;
+  background:transparent;
+  color:var(--soft);
+  display:grid;
+  place-items:center;
+  padding:0;
+  transition:background .13s,color .13s,border-color .13s;
+}
+.rside-close:hover{background:#ffffff;border-color:var(--line);color:var(--navy)}
+.rside-tabs{
+  flex:1;
+  width:100%;
+  overflow:visible;
+  padding:12px 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.rtab-btn{
+  position:relative;
+  width:40px;
+  height:40px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--ink-2);
+  border-radius:11px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  transition:background .14s,border-color .14s,color .14s,transform .12s;
+}
+.rtab-btn svg{
+  width:20px;
+  height:20px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.85;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.rtab-btn:hover{
+  border-color:var(--line);
+  background:#ffffff;
+  color:var(--navy);
+}
+.rtab-btn:active{transform:scale(.95)}
+.rtab-btn.active{
+  background:#153e75;
+  border-color:#153e75;
+  color:#ffffff;
+  box-shadow:0 4px 12px rgba(21,62,117,.22);
+}
+.rtab-tip{
+  position:absolute;
+  right:calc(100% + 10px);
+  top:50%;
+  transform:translateY(-50%) translateX(6px);
+  background:#0f2a56;
+  color:#ffffff;
+  padding:7px 11px;
+  border-radius:9px;
+  white-space:nowrap;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  box-shadow:0 8px 24px rgba(15,23,42,.18);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .15s ease,transform .15s ease;
+  z-index:90;
+}
+.rtab-tip::after{
+  content:"";
+  position:absolute;
+  left:100%;
+  top:50%;
+  transform:translateY(-50%);
+  border:5px solid transparent;
+  border-left-color:#0f2a56;
+}
+.rtab-btn:hover .rtab-tip,
+.rtab-btn:focus-visible .rtab-tip{
+  opacity:1;
+  transform:translateY(-50%) translateX(0);
+}
+.rtab-tip-name{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.8rem;
+  font-weight:700;
+  line-height:1.15;
+}
+.rtab-tip-sub{
+  font-size:.69rem;
+  color:#cbd5e1;
+  font-variant-numeric:tabular-nums;
+}
+.rtab-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex:none;
+}
+.rtab-dot.real{background:#153e75}
+.rtab-dot.hard{background:#dc2626}
+.rtab-dot.medium{background:#d97706}
+.rtab-dot.easy{background:#16a34a}
+
+/* Reopen edge handle when right mini sidebar is collapsed */
+#rtabHandle{
+  position:fixed;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:54;
+  border:1px solid var(--line-strong);
+  border-right:0;
+  border-radius:10px 0 0 10px;
+  background:#153e75;
+  color:#ffffff;
+  padding:12px 7px;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  box-shadow:-4px 4px 16px rgba(15,42,86,.16);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.69rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  transition:background .14s,padding-right .14s;
+}
+#rtabHandle:hover{background:#1d4ed8;padding-right:10px}
+#rtabHandle .vt{writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase}
+body.rclosed #rtabHandle{display:flex}
+
+/* Compact mode chip in topbar (handy on mobile & when right rail is closed) */
+.mode-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:40px;
+  padding:0 11px;
+  border-radius:10px;
+  border:1px solid var(--line-strong);
+  background:#ffffff;
+  color:var(--navy);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:.8rem;
+  font-weight:700;
+  white-space:nowrap;
+  transition:background .14s,border-color .14s;
+}
+.mode-chip:hover{background:var(--surface);border-color:var(--navy)}
+
+/* =========================================================
    RESPONSIVE BREAKPOINTS — Every Screen Size
    ========================================================= */
 
@@ -1384,7 +1578,55 @@ dialog.portal-modal::backdrop{
   }
   .side-head{padding-top:max(16px,env(safe-area-inset-top))}
   .nav-close{display:grid}
-  body:not(.closed) .backdrop{display:block;animation:fade .2s ease}
+  body:not(.closed) .backdrop,
+  body:not(.rclosed) .backdrop{display:block;animation:fade .2s ease}
+  #rside{
+    position:fixed;
+    inset:0 0 0 auto;
+    width:min(210px,74vw);
+    align-items:stretch;
+    padding-right:env(safe-area-inset-right);
+    box-shadow:-10px 0 30px rgba(15,23,42,.15);
+    transition:transform .24s ease,visibility 0s linear 0s;
+  }
+  body.rclosed #rside{
+    margin-right:0;
+    transform:translateX(100%);
+    transition:transform .24s ease,visibility 0s linear .24s;
+  }
+  .rside-head{
+    justify-content:flex-end;
+    padding:max(14px,env(safe-area-inset-top)) 12px 10px;
+  }
+  .rside-tabs{
+    align-items:stretch;
+    padding:12px 10px;
+    overflow-y:auto;
+  }
+  .rtab-btn{
+    width:100%;
+    height:auto;
+    padding:10px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+  }
+  .rtab-tip{
+    position:static;
+    transform:none;
+    opacity:1;
+    pointer-events:auto;
+    background:transparent;
+    color:inherit;
+    padding:0;
+    box-shadow:none;
+  }
+  .rtab-tip::after{display:none}
+  .rtab-tip-sub{color:var(--soft)}
+  .rtab-btn.active .rtab-tip-sub{color:#cfe0f7}
+  .rtab-btn:hover .rtab-tip,
+  .rtab-btn:focus-visible .rtab-tip{transform:none}
   .kbd-hint{display:none}
 }
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -1399,6 +1641,9 @@ dialog.portal-modal::backdrop{
   .timer-btn{min-height:38px;padding:0 9px;font-size:.8rem;gap:5px}
   .score-pill{min-height:38px;padding:0 9px;font-size:.78rem}
   .score-pill .score-word{display:none}
+  .mode-chip{min-height:38px;padding:0 9px;font-size:.76rem}
+  .mode-chip .mode-lbl{max-width:62px;overflow:hidden;text-overflow:ellipsis}
+  #rtabHandle{display:none !important}
   .stage{padding:14px 12px 22px}
   .q-card{padding:18px 15px;border-radius:14px}
   .q-stem{margin-bottom:16px}
@@ -1418,7 +1663,11 @@ dialog.portal-modal::backdrop{
 @media (max-width:390px){
   .toggle-label{display:none}
   #toggle{width:40px;padding:0}
-  .tb-portal{font-size:.74rem}
+  .tb-portal{font-size:.7rem}
+  .mode-chip{padding:0 8px;font-size:.72rem;gap:4px}
+  .mode-chip .mode-lbl{max-width:52px}
+  .timer-btn{padding:0 7px;font-size:.75rem;gap:4px}
+  .timer-btn svg{display:none}
   .score-pill{display:none}
   .nav-btn{min-width:92px;padding:0 12px;font-size:.84rem}
   .q-meta{gap:8px}
@@ -1465,6 +1714,10 @@ dialog.portal-modal::backdrop{
       </div>
 
       <div class="tb-right">
+        <button id="modeChip" class="mode-chip" type="button" aria-controls="rside" aria-expanded="false" title="Switch exam level">
+          <span class="rtab-dot real" id="modeChipDot" aria-hidden="true"></span>
+          <span class="mode-lbl" id="modeChipLabel">Real GAT</span>
+        </button>
         <button id="timerBtn" class="timer-btn" type="button" title="Click to pause or resume timer" aria-label="Exam timer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>
@@ -1507,9 +1760,27 @@ dialog.portal-modal::backdrop{
   </footer>
 </main>
 
+<aside id="rside" aria-label="Exam difficulty levels">
+  <div class="rside-head">
+    <button id="rClose" class="rside-close" type="button" aria-label="Collapse level sidebar" title="Collapse">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/>
+      </svg>
+    </button>
+  </div>
+  <div class="rside-tabs" id="rTabs" role="tablist" aria-label="GAT Question Modes"></div>
+</aside>
+
+<button id="rtabHandle" type="button" aria-controls="rside" aria-expanded="false" aria-label="Open level tabs">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="15 18 9 12 15 6"/>
+  </svg>
+  <span class="vt">Levels</span>
+</button>
+
 <dialog class="portal-modal" id="resetModal" aria-labelledby="resetTitle">
   <h3 class="modal-title" id="resetTitle">Reset exam attempt?</h3>
-  <p class="modal-desc">This will clear all your selected answers, remove review flags, and reset the timer back to 3:00:00.</p>
+  <p class="modal-desc" id="resetDesc">This will clear your selected answers, remove review flags, and reset the timer for the current tab.</p>
   <div class="modal-actions">
     <button type="button" class="modal-btn" id="cancelReset">Cancel</button>
     <button type="button" class="modal-btn danger" id="confirmReset">Reset Exam</button>
@@ -1517,97 +1788,161 @@ dialog.portal-modal::backdrop{
 </dialog>
 
 <!-- External question banks (works offline via file:// and online) -->
+<!-- Real GAT files (untouched) -->
 <script src="verbal.js"></script>
 <script src="quantitative.js"></script>
 <script src="logical.js"></script>
+<!-- Generated practice level banks (AAU / NGAT syllabus) -->
+<script src="hard.js"></script>
+<script src="medium.js"></script>
+<script src="easy.js"></script>
 
 <script>
-// Guide pages derived from UoG-GAT-DOC.pdf Introduction
-const guides = [
-  {
-    t: "About the GAT Exam",
-    n: [
-      "The Graduate Admission Test (GAT) evaluates verbal, quantitative, and analytical reasoning skills for admission to graduate programs.",
-      "Part I — Verbal Reasoning assesses reading comprehension, analogies, antonyms, grammar, vocabulary, and summary completion (60 questions).",
-      "Part II — Quantitative Reasoning measures arithmetic, algebra, geometry, sets, basic statistics, and probability (111 questions).",
-      "Part III — Analytical & Logical Reasoning tests deductive logic, coding, family relations, patterns, clocks, and Venn diagrams (39 questions).",
-      "All questions, options, answers, and explanations in this portal are loaded directly from verbal.js, quantitative.js, and logical.js (imported from UoG-GAT-DOC.pdf)."
-    ]
-  },
-  {
-    t: "How to Use This Portal",
-    n: [
-      "Each screen displays a single question. Use the Back and Next buttons below (or ← / → arrow keys) to move through the exam.",
-      "Use the sidebar sections and topics to jump straight to any topic or question number.",
-      "Select A–D (or press keys A–D / 1–4) to check your answer immediately and view the explanation.",
-      "Use the Flag button (or press F) to mark tricky questions for later review, and click Results & Review anytime for your score breakdown.",
-      "Click the countdown timer in the top bar whenever you want to pause or resume your practice session."
-    ]
-  }
-];
+const LETTERS = "ABCDEF";
 
-const IMPORTED_SECTIONS = [
-  window.GAT_VERBAL,
-  window.GAT_QUANTITATIVE,
-  window.GAT_LOGICAL
-].filter(Boolean);
-
-const examSections = [];
-const flatQuestions = [];
-
-IMPORTED_SECTIONS.forEach(secData => {
-  const secObj = {
-    id: secData.id,
-    name: secData.name,
-    label: secData.label || secData.name,
-    shortLabel: secData.id === "verbal" ? "Verbal" : secData.id === "quantitative" ? "Quant" : "Logic",
-    topics: [],
-    qIndices: []
-  };
-  (secData.topics || []).forEach(topic => {
-    const tObj = {
-      title: topic.t,
-      notes: topic.n || [],
-      isPassage: Boolean(topic.isPassage),
+function compileMode(def){
+  const sections = [];
+  const questions = [];
+  (def.sections || []).forEach(secData => {
+    const secObj = {
+      id: secData.id,
+      name: secData.name,
+      label: secData.label || secData.name,
+      topics: [],
       qIndices: []
     };
-    (topic.q || []).forEach(qArr => {
-      const idx = flatQuestions.length;
-      flatQuestions.push({
-        index: idx,
-        num: idx + 1,
-        section: secObj.name,
-        sectionId: secObj.id,
-        sectionLabel: secObj.label,
-        topicTitle: topic.t,
-        notes: tObj.notes,
-        isPassage: tObj.isPassage,
-        context: qArr[4] || "",
-        prompt: qArr[0],
-        options: qArr[1],
-        answerIdx: qArr[2],
-        explanation: qArr[3] || ""
+    (secData.topics || []).forEach(topic => {
+      const tObj = {
+        title: topic.t,
+        notes: topic.n || [],
+        isPassage: Boolean(topic.isPassage),
+        qIndices: []
+      };
+      let lastCtx = "";
+      (topic.q || []).forEach(qArr => {
+        const idx = questions.length;
+        let ctx = qArr[4] || "";
+        if (ctx) {
+          lastCtx = ctx;
+        } else if (lastCtx && /^using the same/i.test(qArr[0])) {
+          ctx = lastCtx;
+        }
+        questions.push({
+          index: idx,
+          num: idx + 1,
+          section: secObj.name,
+          sectionId: secObj.id,
+          sectionLabel: secObj.label,
+          topicTitle: topic.t,
+          notes: tObj.notes,
+          isPassage: tObj.isPassage,
+          context: ctx,
+          prompt: qArr[0],
+          options: qArr[1],
+          answerIdx: qArr[2],
+          explanation: qArr[3] || ""
+        });
+        tObj.qIndices.push(idx);
+        secObj.qIndices.push(idx);
       });
-      tObj.qIndices.push(idx);
-      secObj.qIndices.push(idx);
+      secObj.topics.push(tObj);
     });
-    secObj.topics.push(tObj);
+    sections.push(secObj);
   });
-  examSections.push(secObj);
-});
 
-const TOTAL_Q = flatQuestions.length;
-const EXAM_DURATION_SEC = 180 * 60; // 3 hours full GAT session
-const LETTERS = "ABCDEF";
+  const vCnt = sections.find(s => /verbal/i.test(s.name))?.qIndices.length || 0;
+  const qCnt = sections.find(s => /quant/i.test(s.name))?.qIndices.length || 0;
+  const lCnt = sections.find(s => /logic|analyt/i.test(s.name))?.qIndices.length || 0;
+
+  return {
+    id: def.id,
+    label: def.label,
+    title: def.title,
+    dotClass: def.id,
+    durationSec: def.durationSec,
+    sections,
+    questions,
+    total: questions.length,
+    guides: [
+      {
+        t: `About ${def.label}`,
+        n: [
+          def.about,
+          `Verbal Reasoning: ${vCnt} questions — reading comprehension, analogies, vocabulary, and sentence completion.`,
+          `Quantitative Reasoning: ${qCnt} questions — arithmetic, algebra, geometry, data tables, statistics, and probability.`,
+          `Analytical & Logical Reasoning: ${lCnt} questions — logic games, deductions, patterns, clocks, and Venn diagrams.`,
+          "Your answers, flags, and timer are tracked separately for each tab (Real GAT, Hard, Medium, Easy)."
+        ]
+      },
+      {
+        t: "How to Use This Portal",
+        n: [
+          "Each screen displays a single question. Use Back and Next below (or ← / → arrow keys) to move through the exam.",
+          "Switch between Real GAT, Hard, Medium, and Easy anytime using the collapsible right sidebar.",
+          "Select A–D (or press keys A–D / 1–4) to check your answer immediately and view the explanation.",
+          "Use the Flag button (or press F) to mark tricky questions, and open Results anytime for your score breakdown.",
+          "Click the countdown timer in the top bar whenever you want to pause or resume."
+        ]
+      }
+    ],
+    state: {
+      answers: new Map(),
+      flagged: new Set(),
+      currentView: { type: "question", index: 0 },
+      reviewFilter: "all",
+      secondsLeft: def.durationSec,
+      timerPaused: false
+    }
+  };
+}
+
+const MODES = [
+  compileMode({
+    id: "real",
+    label: "Real GAT",
+    title: "AAU GAT — Real GAT",
+    durationSec: 180 * 60,
+    about: "Real GAT imports all 210 questions from UoG-GAT-DOC.pdf via verbal.js, quantitative.js, and logical.js (unmodified).",
+    sections: [window.GAT_VERBAL, window.GAT_QUANTITATIVE, window.GAT_LOGICAL].filter(Boolean)
+  }),
+  ...(window.GAT_HARD ? [compileMode({
+    ...window.GAT_HARD,
+    about: "Hard mode targets top-percentile AAU graduate-admission reasoning with dense academic passages, multi-step algebra/probability, and strict constraint logic games."
+  })] : []),
+  ...(window.GAT_MEDIUM ? [compileMode({
+    ...window.GAT_MEDIUM,
+    about: "Medium mode reflects the standard Addis Ababa University / National GAT (NGAT) exam difficulty across verbal, quantitative, and analytical reasoning."
+  })] : []),
+  ...(window.GAT_EASY ? [compileMode({
+    ...window.GAT_EASY,
+    about: "Easy mode builds core foundations across all three AAU GAT sections with clear wording, single-step calculations, and straightforward deductions."
+  })] : [])
+];
+
+// Active mode pointers (updated dynamically by switchMode)
+let activeMode = MODES[0];
+let examSections = activeMode.sections;
+let flatQuestions = activeMode.questions;
+let guides = activeMode.guides;
+let TOTAL_Q = activeMode.total;
+let EXAM_DURATION_SEC = activeMode.durationSec;
 
 // Must match the overlay media query in CSS above
 const MOBILE_QUERY = "(max-width: 899px), (max-height: 500px)";
 const mq = window.matchMedia(MOBILE_QUERY);
 const isMobile = () => mq.matches;
 const isOpen = () => !document.body.classList.contains("closed");
+const isRightOpen = () => !document.body.classList.contains("rclosed");
 
 // DOM references
 const side = document.getElementById("side");
+const rside = document.getElementById("rside");
+const rTabs = document.getElementById("rTabs");
+const rClose = document.getElementById("rClose");
+const rtabHandle = document.getElementById("rtabHandle");
+const modeChip = document.getElementById("modeChip");
+const modeChipDot = document.getElementById("modeChipDot");
+const modeChipLabel = document.getElementById("modeChipLabel");
 const backdrop = document.getElementById("backdrop");
 const main = document.querySelector("main");
 const toggle = document.getElementById("toggle");
@@ -1624,17 +1959,18 @@ const nextLabel = document.getElementById("nextLabel");
 const bbCount = document.getElementById("bbCount");
 const bbSub = document.getElementById("bbSub");
 const resetModal = document.getElementById("resetModal");
+const resetDesc = document.getElementById("resetDesc");
 const cancelReset = document.getElementById("cancelReset");
 const confirmReset = document.getElementById("confirmReset");
 
-// App state
-const answers = new Map(); // qIndex -> chosen option index
-const flagged = new Set(); // qIndex
-let currentView = { type: "question", index: 0 };
+// App state (synced to activeMode.state)
+let answers = activeMode.state.answers;
+let flagged = activeMode.state.flagged;
+let currentView = activeMode.state.currentView;
 let tipOpen = false;
-let reviewFilter = "all";
-let secondsLeft = EXAM_DURATION_SEC;
-let timerPaused = false;
+let reviewFilter = activeMode.state.reviewFilter;
+let secondsLeft = activeMode.state.secondsLeft;
+let timerPaused = activeMode.state.timerPaused;
 let timerId = null;
 
 // Element helper
@@ -1715,13 +2051,18 @@ function startTimer(){
 }
 
 /* ---------- Sidebar Drawer Control ---------- */
+function syncOverlayLock(){
+  const overlay = isMobile() && (isOpen() || isRightOpen());
+  main.inert = overlay;
+  document.documentElement.classList.toggle("lock", overlay);
+}
+
 function setNav(open, opts){
+  if (open && isMobile() && isRightOpen()) setRightNav(false);
   document.body.classList.toggle("closed", !open);
   toggle.setAttribute("aria-expanded", String(open));
   side.inert = !open;
-  const overlay = open && isMobile();
-  main.inert = overlay;
-  document.documentElement.classList.toggle("lock", overlay);
+  syncOverlayLock();
   if (opts && opts.focus) {
     if (open) {
       const first = side.querySelector(".nav-close") || side.querySelector("button");
@@ -1730,6 +2071,104 @@ function setNav(open, opts){
       toggle.focus();
     }
   }
+}
+
+function setRightNav(open, opts){
+  if (open && isMobile() && isOpen()) setNav(false);
+  document.body.classList.toggle("rclosed", !open);
+  modeChip.setAttribute("aria-expanded", String(open));
+  rtabHandle.setAttribute("aria-expanded", String(open));
+  rside.inert = !open;
+  syncOverlayLock();
+  if (opts && opts.focus) {
+    if (open) {
+      const first = rside.querySelector(".rtab-btn.active") || rside.querySelector("button");
+      if (first) first.focus();
+    } else {
+      modeChip.focus();
+    }
+  }
+}
+
+/* ---------- Right Mini Sidebar (4 Mode Line Icons) ---------- */
+const rightTabRefs = new Map();
+const MODE_ICONS = {
+  real: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>',
+  hard: '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  medium: '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>',
+  easy: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>'
+};
+
+function buildRightTabs(){
+  rTabs.replaceChildren();
+  rightTabRefs.clear();
+  MODES.forEach(m => {
+    const btn = el("button", "", "rtab-btn");
+    btn.type = "button";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-label", m.label);
+    btn.innerHTML = MODE_ICONS[m.id] || MODE_ICONS.easy;
+    const tip = el("span", "", "rtab-tip");
+    tip.append(el("span", m.label, "rtab-tip-name"));
+    const sub = el("span", `0 / ${m.total}`, "rtab-tip-sub");
+    tip.append(sub);
+    btn.append(tip);
+    btn.onclick = () => switchMode(m.id);
+    rightTabRefs.set(m.id, { btn, sub });
+    rTabs.append(btn);
+  });
+  syncRightTabs();
+}
+
+function syncRightTabs(){
+  MODES.forEach(m => {
+    const ref = rightTabRefs.get(m.id);
+    if (!ref) return;
+    const isAct = m.id === activeMode.id;
+    ref.btn.classList.toggle("active", isAct);
+    ref.btn.setAttribute("aria-selected", String(isAct));
+    const done = m.state.answers.size;
+    ref.sub.textContent = `${done} / ${m.total} answered`;
+  });
+  modeChipDot.className = `rtab-dot ${activeMode.dotClass}`;
+  modeChipLabel.textContent = activeMode.label;
+}
+
+function saveActiveState(){
+  activeMode.state.currentView = currentView;
+  activeMode.state.reviewFilter = reviewFilter;
+  activeMode.state.secondsLeft = secondsLeft;
+  activeMode.state.timerPaused = timerPaused;
+}
+
+function switchMode(modeId){
+  const next = MODES.find(m => m.id === modeId);
+  if (!next) return;
+  if (next.id === activeMode.id) {
+    if (isMobile()) setRightNav(false);
+    return;
+  }
+  saveActiveState();
+  activeMode = next;
+  examSections = activeMode.sections;
+  flatQuestions = activeMode.questions;
+  guides = activeMode.guides;
+  TOTAL_Q = activeMode.total;
+  EXAM_DURATION_SEC = activeMode.durationSec;
+
+  answers = activeMode.state.answers;
+  flagged = activeMode.state.flagged;
+  currentView = activeMode.state.currentView;
+  reviewFilter = activeMode.state.reviewFilter;
+  secondsLeft = activeMode.state.secondsLeft;
+  timerPaused = activeMode.state.timerPaused;
+  tipOpen = false;
+
+  buildSidebar();
+  syncRightTabs();
+  startTimer();
+  goTo(currentView, false);
+  if (isMobile()) setRightNav(false);
 }
 
 /* ---------- Build Sidebar (Clean & Simplistic) ---------- */
@@ -1747,13 +2186,19 @@ const sideRefs = {
 
 function buildSidebar(){
   side.replaceChildren();
+  sideRefs.secCounts.clear();
+  sideRefs.secGroups.clear();
+  sideRefs.guideBtns = [];
+  sideRefs.topicBlocks.clear();
+  sideRefs.topicRows.clear();
+  sideRefs.qTiles = [];
 
   // Simple header
   const head = el("div", "", "side-head");
   const titleWrap = el("div");
   titleWrap.append(
     el("div", "AAU GAT", "brand-title"),
-    el("div", `${TOTAL_Q} real questions`, "brand-sub")
+    el("div", `${activeMode.label} · ${TOTAL_Q} Qs`, "brand-sub")
   );
 
   const closeBtn = el("button", "", "nav-close");
@@ -1854,6 +2299,7 @@ function buildSidebar(){
   const resetBtn = el("button", "Reset", "sf-btn quiet");
   resetBtn.type = "button";
   resetBtn.onclick = () => {
+    resetDesc.textContent = `This will clear your selected answers, remove review flags, and reset the timer for ${activeMode.label} (${formatTime(EXAM_DURATION_SEC)}).`;
     if (resetModal.showModal) resetModal.showModal();
   };
   foot.append(summaryBtn, resetBtn);
@@ -1871,6 +2317,7 @@ function syncChrome(){
   sideRefs.answeredLabel.textContent = `${stats.answered} / ${TOTAL_Q}`;
   sideRefs.spFill.style.width = `${pct}%`;
   sideRefs.spMeta.textContent = `${stats.right} correct · ${flagged.size} flagged`;
+  syncRightTabs();
 
   // Top progress bar reflects current screen position or completion
   if (currentView.type === "question") {
@@ -2124,7 +2571,7 @@ function renderQuestion(idx, moveFocus){
   const kLeft = el("div", "", "kbd-group");
   kLeft.innerHTML = `<kbd>A</kbd>–<kbd>${LETTERS[q.options.length - 1]}</kbd> select &nbsp;·&nbsp; <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;·&nbsp; <kbd>F</kbd> flag`;
   const kRight = el("div", "", "kbd-group");
-  kRight.textContent = "AAU GAT Portal · Real GAT Question Bank";
+  kRight.textContent = `AAU GAT Portal · ${activeMode.label} (${TOTAL_Q} Qs)`;
   kbd.append(kLeft, kRight);
   wrap.append(kbd);
 
@@ -2143,7 +2590,7 @@ function renderGuide(idx, moveFocus){
   const h = el("h1", g.t);
   h.tabIndex = -1;
   card.append(h);
-  card.append(el("p", idx === 0 ? "Official exam overview for the imported UoG-GAT-DOC.pdf question bank." : "Quick guide to navigating all 210 questions in the AAU GAT Portal.", "doc-lead"));
+  card.append(el("p", idx === 0 ? `Overview for the ${activeMode.label} question set.` : `Quick guide to navigating all ${TOTAL_Q} questions in ${activeMode.label}.`, "doc-lead"));
 
   const list = el("ul", "", "doc-list");
   g.n.forEach((line, i) => {
@@ -2156,9 +2603,9 @@ function renderGuide(idx, moveFocus){
   if (idx === 0) {
     const grid = el("div", "", "overview-grid");
     [
-      [String(TOTAL_Q), "Real GAT questions"],
+      [String(TOTAL_Q), `${activeMode.label} questions`],
       [String(examSections.length), "Core GAT sections"],
-      ["3 hrs", "Full practice timer"],
+      [formatTime(EXAM_DURATION_SEC), "Practice timer"],
       ["Instant", "Keys & explanations"]
     ].forEach(([val, lbl]) => {
       const box = el("div", "", "ov-box");
@@ -2360,7 +2807,13 @@ timerBtn.onclick = () => {
 };
 
 toggle.onclick = () => setNav(!isOpen(), isMobile() ? { focus: true } : undefined);
-backdrop.onclick = () => setNav(false, { focus: true });
+rClose.onclick = () => setRightNav(false, isMobile() ? { focus: true } : undefined);
+rtabHandle.onclick = () => setRightNav(true, { focus: true });
+modeChip.onclick = () => setRightNav(!isRightOpen(), isMobile() ? { focus: true } : undefined);
+backdrop.onclick = () => {
+  if (isOpen()) setNav(false, { focus: true });
+  if (isRightOpen()) setRightNav(false, { focus: true });
+};
 
 cancelReset.onclick = () => resetModal.close();
 confirmReset.onclick = () => {
@@ -2369,6 +2822,7 @@ confirmReset.onclick = () => {
   secondsLeft = EXAM_DURATION_SEC;
   timerPaused = false;
   reviewFilter = "all";
+  saveActiveState();
   resetModal.close();
   startTimer();
   goTo({ type: "question", index: 0 }, true);
@@ -2380,11 +2834,11 @@ document.addEventListener("keydown", e => {
   const tag = (e.target && e.target.tagName) || "";
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-  if (e.key === "Escape" && isMobile() && isOpen()) {
-    setNav(false, { focus: true });
-    return;
+  if (e.key === "Escape" && isMobile()) {
+    if (isOpen()) { setNav(false, { focus: true }); return; }
+    if (isRightOpen()) { setRightNav(false, { focus: true }); return; }
   }
-  if (isMobile() && isOpen()) return;
+  if (isMobile() && (isOpen() || isRightOpen())) return;
 
   if (e.key === "ArrowLeft" && !backBtn.disabled) {
     e.preventDefault();
@@ -2412,7 +2866,10 @@ document.addEventListener("keydown", e => {
 });
 
 // Keep sidebar layout synced when crossing responsive breakpoint
-function onBreakpoint(){ setNav(!isMobile()); }
+function onBreakpoint(){
+  setNav(!isMobile());
+  setRightNav(!isMobile());
+}
 if (mq.addEventListener) mq.addEventListener("change", onBreakpoint);
 else if (mq.addListener) mq.addListener(onBreakpoint);
 
@@ -2422,8 +2879,10 @@ if (TOTAL_Q === 0) {
   backBtn.disabled = true;
   nextBtn.disabled = true;
 } else {
+  buildRightTabs();
   buildSidebar();
   setNav(!isMobile());
+  setRightNav(!isMobile());
   startTimer();
   goTo({ type: "question", index: 0 }, false);
 }
